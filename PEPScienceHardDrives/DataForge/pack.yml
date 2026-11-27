@@ -1,0 +1,35 @@
+ref: PEPScienceHardDrives
+name: PEP Science Hard Drives (SF+ x PEP Addon)
+version: 1.0.0
+description: >-
+  Companion C++ SML + KDataForge mod integrating Platform Expansion Program (PEP) Science
+  directly into Satisfactory Plus (SF+ 2026.4+). Replaces every Hard Drive cost across all 7
+  SF+ MAM nodes (Alternate Recipes Phase gates + Sulfur Turbofuel) and all 35 Delivery
+  Research contracts with 20x tier-matched PEP Cooked Science per Hard Drive (Materials,
+  Manufacturing, Electrical, and Chemical Science) pinned in KPCLDeliveryTaskSubsystem, removes
+  PEP's 8 conflicting vanilla alternate-recipe MAM trees, the unused Hard Drive MAM tab &
+  AWESOME Shop Hard Drive, and PEP's obsolete Science Kiosk & 4 Science Uploaders/Processors
+  (9 recipes via DataForge + C++20 hooks while keeping all 4 Science HUB milestones and all
+  14 Science-crafting recipes intact + polishing Cooked Science descriptions), restores PEP's Vegan Inhaler on SF+'s Gas Mask Filter MAM node,
+  adds a Tier 2 HUB starter milestone for Impure Aurovite (Caterium) Ore nodes and fragments,
+  optionally adapts SF+'s Kerr Crystal delivery tutorial (DT_Tutorial_09) for Skyblock Plus
+  (Impure Kerr Crystal + 20 starter fragments, Normal & Pure moved to Tier 8), prevents
+  Skyblock Plus's Algal Mass Build Menu GC crash, unblocks Blueprint Designer support for
+  miners and extractors paired with runtime serialization/rebinding fixes, aligns PEP's
+  Atmosphere Collector water progression with SF+ (75 m³/min @ 5 MW at Tier 2, 180 m³/min @
+  15 MW at Tier 4) while removing surface-water extractors (Mini Water Extractor, Water
+  Extractor, and any AFGBuildableWaterPump) from milestones and the Build Menu (keeping Algal
+  Mass Extractor untouched), adds Tier 6 Composter Toxic Air routes (Mycelia & Biomass) and a
+  Tier 8 Chemical Reactor Deacon Process Chlorine Gas route alongside SF+'s built-in HCl
+  Electrolysis while conditionally hiding Skyblock Plus's buildable Chlorine Gas Wells (leaving
+  Toxic Air Sources intact), and compacts Skyblock Plus Algal Mass, Dirt, Loam, and Peat node
+  sizes onto 1x1 foundations.
+enabled: true
+debug: false
+priority: -1000
+conditions:
+  hasMod:
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib

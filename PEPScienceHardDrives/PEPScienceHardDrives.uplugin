@@ -1,0 +1,55 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "SemVersion": "1.0.0",
+  "FriendlyName": "PEP Science Hard Drives (SF+ x PEP Addon)",
+  "Description": "Standalone companion compatibility patch for PEP + Satisfactory Plus (and optional Skyblock Plus). Replaces every Hard Drive requirement across all 7 SF+ MAM unlocks (Alternate Recipes Phase gates + Sulfur Turbofuel) and all 35 Delivery Research contracts directly with 20x tier-matched PEP Cooked Science per Hard Drive (Materials, Manufacturing, Electrical, and Chemical Science), removes PEP's 8 conflicting vanilla alternate-recipe MAM trees plus the unused Hard Drive MAM tab, AWESOME Shop Hard Drive, and PEP's obsolete Science Kiosk & 4 Science Uploaders/Processors (keeping all 4 Science HUB milestones and all 14 Science-crafting recipes intact), polishes Cooked Science descriptions, restores PEP's Vegan Inhaler on SF+'s Gas Mask Filter MAM node, bridges SF+'s Kerr Crystal delivery tutorial with Skyblock Plus Impure Kerr Crystal nodes (moving Normal/Pure to Tier 8), fixes Skyblock Plus's Algal Mass Build Menu GC crash, enables Blueprint Designer support for buildable resource nodes & extractors with clean local rebinding, aligns PEP's Atmosphere Collector water progression with SF+ (75 m3/min @ 5 MW in Tier 2, 180 m3/min @ 15 MW in Tier 4) and removes surface-water extractors (Mini Water Extractor, Water Extractor, and any AFGBuildableWaterPump) while keeping Algal Mass Extractor untouched, adds Tier 6 Composter Toxic Air recipes (Mycelia & Biomass) and a Tier 8 Deacon Process Chlorine Gas recipe alongside SF+'s built-in HCl Electrolysis while conditionally hiding Skyblock Plus's buildable Chlorine Gas Wells (leaving Toxic Air Sources intact), and compacts Skyblock Plus Algal Mass, Dirt, Loam & Peat node sizes to fit cleanly on a 1x1 foundation. Credits: Garlic Sauce (Skyblock Plus), maker_dude (PEP), and Kyri123/Kyrium (Satisfactory Plus/KDataForge/KLib).",
+  "Category": "Modding",
+  "CreatedBy": "Community Addon",
+  "CreatedByURL": "",
+  "DocsURL": "",
+  "MarketplaceURL": "",
+  "SupportURL": "",
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "IsExperimentalVersion": false,
+  "Installed": false,
+  "AcceptsAnyRemoteVersion": false,
+  "GameVersion": ">=513885",
+  "GameFeatures": false,
+  "Modules": [
+    {
+      "Name": "PEPScienceHardDrives",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "Plugins": [
+    {
+      "Name": "SML",
+      "Enabled": true,
+      "SemVersion": "^3.12.0"
+    },
+    {
+      "Name": "PEP_Mod",
+      "Enabled": true,
+      "SemVersion": ">=1.1.4"
+    },
+    {
+      "Name": "SatisfactoryPlus",
+      "Enabled": true,
+      "SemVersion": ">=2026.4.651"
+    },
+    {
+      "Name": "KDataForge",
+      "Enabled": true,
+      "SemVersion": ">=2026.4.650"
+    },
+    {
+      "Name": "KLib",
+      "Enabled": true,
+      "SemVersion": ">=2026.4.650"
+    }
+  ]
+}

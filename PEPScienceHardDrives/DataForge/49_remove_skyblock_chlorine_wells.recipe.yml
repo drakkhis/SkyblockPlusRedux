@@ -1,0 +1,17 @@
+# Conditionally remove Skyblock Plus's buildable Chlorine Gas Well recipes when SkyblockPlus is
+# installed (Tier 8 players instead use SF+'s Hydrochloric Acid Electrolysis or the Deacon Process).
+# Skyblock Plus's Toxic Air Source recipe (Recipe_Build_ToxicAir_Source_028) is intentionally left
+# enabled, and underlying well buildable classes stay loaded so already-placed wells can be
+# dismantled cleanly.
+type: recipe
+conditions:
+  hasMod:
+    - SkyblockPlus
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+remove:
+  - /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Recipe_Build_Chlorine_Well_Impure_029
+  - /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Recipe_Build_Chlorine_Well_Normal_029
+  - /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Recipe_Build_Chlorine_Well_Pure_029

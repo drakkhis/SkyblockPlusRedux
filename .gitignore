@@ -1,0 +1,16 @@
+# Third-party archives & compiled release packages (never commit to git)
+*.zip
+*.smod
+dist/
+
+# Local build outputs & Unreal Engine generated directories
+build/
+PEPScienceHardDrives/Binaries/
+PEPScienceHardDrives/Intermediate/
+PEPScienceHardDrives/Saved/
+PEPScienceHardDrives/Content/
+
+# Python caches & OS noise
+**/__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,22 @@
+# Replace DT_Tutorial_09's Kerr Crystal deposit scanner unlock with a one-time
+# schematic unlock targeting Skyblock Plus's native SFPKerrStarterMilestone.
+# Works for both fresh completions and saves that already completed DT_Tutorial_09
+# (replayed by AKPCLDeliveryTaskSubsystem::PostLoadGame via UFGUnlockSchematic::Apply;
+# AFGSchematicManager::mPurchasedSchematics acts as the persistent one-time save flag).
+type: cdo
+conditions:
+  hasMod:
+    - SkyblockPlus
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KLib
+patches:
+  - target: /SatisfactoryPlus/Content/Delivery/Tutorial_Checkmark/DT_Tutorial_09.DT_Tutorial_09
+    properties:
+      - path: mUnlocks
+        value:
+          - class: /Game/FactoryGame/Unlocks/BP_UnlockSchematic.BP_UnlockSchematic_C
+            properties:
+              - path: mSchematics
+                value:
+                  - /Script/SFPPEPINT.SFPKerrStarterMilestone

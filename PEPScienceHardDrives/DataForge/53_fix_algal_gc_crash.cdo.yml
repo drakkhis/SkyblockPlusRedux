@@ -1,0 +1,19 @@
+# Assign the GC-rooted UFGResourceNodeData asset to Skyblock Plus's Algal Mass buildable CDOs
+# so ASFPAlgalImpureBuildable::LoadNativeData() takes its cached valid fast-path and never
+# caches an unrooted RF_Transient object on the CDO.
+type: cdo
+conditions:
+  hasMod:
+    - SkyblockPlus
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+patches:
+  - target:
+      - /Script/SFPPEPINT.SFPAlgalImpureBuildable
+      - /Script/SFPPEPINT.SFPAlgalNormalBuildable
+      - /Script/SFPPEPINT.SFPAlgalPureBuildable
+    properties:
+      - path: RuntimeAlgalData
+        value: /KDataForge/GenAssets/PEPScienceHardDrives.Gen_PEPScienceHardDrives_AlgalNodeData_Rooted

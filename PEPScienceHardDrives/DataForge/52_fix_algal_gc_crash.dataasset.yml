@@ -1,0 +1,31 @@
+# Pre-populate a GC-rooted UFGResourceNodeData asset for Skyblock Plus's Algal Mass nodes.
+# Works around a crash in SFPPEPINT.dll where ASFPAlgalImpureBuildable::LoadNativeData()
+# allocates an unrooted RF_Transient UFGResourceNodeData on the CDO, which UE5 GC can free
+# mid-session and cause EXCEPTION_ACCESS_VIOLATION (0xffffffffffffffff) the next time an
+# Algal Mass node is selected in the Build Menu.
+type: dataasset
+conditions:
+  hasMod:
+    - SkyblockPlus
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KDataForge
+    - KLib
+assets:
+  - id: AlgalNodeData_Rooted
+    class: /Script/FactoryGame.FGResourceNodeData
+    properties:
+      - path: mResourceDescriptor
+        value: /KLib/Assets/Ressources/Raw/Ores/Fluids/BioWater/Res_LiquidBioWater.Res_LiquidBioWater_C
+      - path: mNodeMeshOverrides
+        value:
+          MT_Node:
+            mMesh: /Game/FactoryGame/Resource/RawResources/FrackingNode/SM_FrackingNode_Mid_01.SM_FrackingNode_Mid_01
+            mMaterials:
+              - /KLib/Assets/Ressources/Raw/Nodes/BioWater/Mesh/MI_FrackingNode_Mid_Water_01_Inst.MI_FrackingNode_Mid_Water_01_Inst
+              - /KLib/Assets/Ressources/Raw/Nodes/BioWater/Mesh/MI_FrackingNode_Mid_Water_01_Inst.MI_FrackingNode_Mid_Water_01_Inst
+            mPositionOffset:
+              X: 0.0
+              Y: 0.0
+              Z: 0.0
+            mUpdatePlayerPositionParameter: false

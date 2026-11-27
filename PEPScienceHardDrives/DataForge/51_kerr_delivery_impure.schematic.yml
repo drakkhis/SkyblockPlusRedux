@@ -1,0 +1,114 @@
+# Reconfigure Skyblock Plus's SFPKerrStarterMilestone as the one-time unlock
+# granted by DT_Tutorial_09 (Impure Kerr Crystal node + Fragment Constructor
+# recipe + 20 Kerr Crystal Node Fragments via BP_GiveToPlayersUnlock), and move
+# Normal & Pure Kerr Crystal nodes into a replacement Tier 8 HUB milestone.
+type: schematic
+conditions:
+  hasMod:
+    - SkyblockPlus
+    - PEP_Mod
+    - SatisfactoryPlus
+    - KLib
+schematics:
+  - class: /Script/SFPPEPINT.SFPKerrStarterMilestone
+    register: false
+    properties:
+      - path: mDisplayName
+        value: "Kerr Crystal: Impure Node + 20 Fragments"
+      - path: mDescription
+        value: >-
+          Unlocks the Impure Kerr Crystal node and Constructor fragment recipe, and
+          delivers 20 Kerr Crystal Node Fragments to your HUB Storage Box (or a crate
+          beside the HUB if full). Hand-mine the Impure node for early FaxIT research;
+          native SF+ mining requirements still apply for automated extraction.
+      - path: mType
+        value: EST_Custom
+      - path: mTechTier
+        value: 1
+      - path: mCost
+        value: []
+      - path: mSmallSchematicIcon
+        value: /KDataForge/GenAssets/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Icon_KerrFragment_024
+      - path: mSchematicIcon.ResourceObject
+        value: /KDataForge/GenAssets/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Icon_KerrFragment_024
+      - path: mSchematicDependencies
+        value: []
+      - path: mHiddenUntilDependenciesMet
+        value: false
+      - path: mDependenciesBlocksSchematicAccess
+        value: false
+      - path: mUnlocks
+        value: []
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Recipe_Build_Kerr_Impure_024
+              - /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Recipe_Fragment_Kerr_024
+      - class: /KLib/Unlocks/BP_GiveToPlayersUnlock.BP_GiveToPlayersUnlock_C
+        properties:
+          - path: bCanRepeat
+            value: false
+          - path: mAmounts
+            value:
+              - ItemClass: /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Frag_Kerr_024
+                Amount: 20
+      - class: /Script/SFPPEPINT.SFPUnlockSoilMilestoneOnce
+
+  - id: Milestone_Kerr_NormalPure
+    parent: /Script/FactoryGame.FGSchematic
+    register: true
+    properties:
+      - path: mDisplayName
+        value: "Skyblock Kerr Crystal: Normal & Pure Nodes"
+      - path: mDescription
+        value: >-
+          Unlocks Normal and Pure Kerr Crystal node buildables and Kerr Crystal node
+          scanning. Expand using fragments crafted from mined Kerr Crystal; no
+          additional starter fragments are awarded. Native SF+ mining requirements
+          still apply.
+      - path: mType
+        value: EST_Milestone
+      - path: mTechTier
+        value: 8
+      - path: mTimeToComplete
+        value: 60.0
+      - path: mMenuPriority
+        value: 50.0
+      - path: mIsPlayerSpecific
+        value: false
+      - path: mSmallSchematicIcon
+        value: /KDataForge/GenAssets/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Icon_KerrFragment_024
+      - path: mSchematicIcon.ResourceObject
+        value: /KDataForge/GenAssets/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Icon_KerrFragment_024
+      - path: mSchematicDependencies
+        value: []
+      - path: mHiddenUntilDependenciesMet
+        value: false
+      - path: mDependenciesBlocksSchematicAccess
+        value: false
+      - path: mCost
+        value:
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Motor/Desc_Motor.Desc_Motor_C
+            Amount: 100
+          - ItemClass: /Game/FactoryGame/Resource/Parts/SteelPipe/Desc_SteelPipe.Desc_SteelPipe_C
+            Amount: 400
+          - ItemClass: /Game/FactoryGame/Resource/Parts/Computer/Desc_Computer.Desc_Computer_C
+            Amount: 50
+          - ItemClass: /Game/FactoryGame/Resource/Parts/CircuitBoard/Desc_CircuitBoard.Desc_CircuitBoard_C
+            Amount: 100
+    unlocks:
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockRecipe.BP_UnlockRecipe_C
+        properties:
+          - path: mRecipes
+            value:
+              - /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Recipe_Build_Kerr_Normal_024
+              - /KDataForge/Gen/PEPSFPlusIntegrated07.Gen_PEPSFPlusIntegrated07_Recipe_Build_Kerr_Pure_024
+      - class: /Game/FactoryGame/Unlocks/BP_UnlockScannableResource.BP_UnlockScannableResource_C
+        properties:
+          - path: mResourcePairsToAddToScanner
+            value:
+              - ResourceDescriptor: /KLib/Assets/Ressources/Raw/Nodes/QuantumCystal/Res_KerrCrystal.Res_KerrCrystal_C
+                ResourceNodeType: Node
+      - class: /Script/SFPPEPINT.SFPUnlockSoilMilestoneOnce
