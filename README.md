@@ -7,6 +7,21 @@ A **100% original C++20 SML + KDataForge** companion integration and bugfix repo
 
 ---
 
+## Tested & Verified Versions (Pinned Stack)
+
+> **Important Version Pin Note:** This entire stack is tested on an intentionally **pinned pre-update Satisfactory build** because **newer Satisfactory updates currently break Satisfactory Plus (`2026.4.651`)**. Do not update the base game past SF+-compatible builds until Satisfactory Plus releases a compatibility update.
+
+| Component / Mod | Exact Tested Version | Notes & Manifest Pins |
+| :--- | :--- | :--- |
+| **Satisfactory (Base Game)** | **`CL 513885`** | `GameVersion: >=513885` · Unreal Engine `5.6.1-CSS` (compiled against SML SDK headers `CL 517554`). Newer game updates currently break `SatisfactoryPlus`. |
+| **Satisfactory Mod Loader (`SML`)** | **`3.12.0`** | Required range `^3.12.0` (`GameVersion: >=491125`). |
+| **Satisfactory Plus (`SatisfactoryPlus`)** | **`2026.4.651`** | Bundled with `KLib 2026.4.651`, `KDataForge 2026.4.650`, `KPrivateCodeLib 2026.4.650`, `KAPI 2026.4.650`, `KBFL 2026.4.650`, `KUI 2026.4.650`, `KPatchwork` (`>=2026.3.64`), `FicsitFarming 2026.3.18`, `RefinedPower 2026.3.28`, `RefinedRDLib 2026.3.44`, `RefinedRDApi 2026.3.12`, `ModularUI 2026.3.8`, `AB_FluidExtras 1.0.13`. |
+| **Platform Expansion Program (`PEP_Mod`)** | **`1.1.4`** | `GameVersion: >=502094`, `SML ^3.12.0`. |
+| **Skyblock Plus (`SkyblockPlus`, optional)** | **`0.41.2`** | `GameVersion: >=513885` · Upstream `0.41.2` `.uplugin` pins `SatisfactoryPlus 2026.3.489`, `KDataForge 2026.4.582`, `KAPI 2026.3.506`, and `KLib 2026.3.512` (tested via local dependency-range adjustment). |
+| **Companion Patch (`PEPScienceHardDrives`)** | **`1.0.0`** | Multi-target build (`Windows`, `WindowsServer`, `LinuxServer`), `debug: false`. |
+
+---
+
 ## Credits & Modding Attribution
 
 - **Garlic Sauce** — Creator of *Skyblock Plus: SF+ x PEP* (`SkyblockPlus`), whose C++ resource nodes, soil progression, and `SFPPEPINT` integration make SF+ on PEP Skyblock possible.

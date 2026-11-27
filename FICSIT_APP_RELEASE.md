@@ -80,8 +80,14 @@ Published as a temporary community companion patch **with permission from Garlic
 
 ---
 
-### Compatibility Note (`SkyblockPlus` on `SF+ 2026.4`)
+### Compatibility & Tested Stack (`SkyblockPlus` on `SF+ 2026.4`)
 
+- **Pinned Tested Versions** *(newer Satisfactory game updates currently break `SatisfactoryPlus`, so stay on an SF+-compatible Satisfactory build until SF+ updates)*:
+  - **Satisfactory:** `CL 513885` (`GameVersion: >=513885`, Unreal Engine `5.6.1-CSS`, compiled against SML headers `CL 517554`)
+  - **SML:** `3.12.0` (`^3.12.0`)
+  - **Satisfactory Plus (`SatisfactoryPlus`):** `2026.4.651` (`KLib 2026.4.651`, `KDataForge 2026.4.650`, `KPrivateCodeLib/KAPI/KBFL/KUI 2026.4.650`, `FicsitFarming 2026.3.18`, `RefinedPower 2026.3.28`, `RefinedRDLib 2026.3.44`, `RefinedRDApi 2026.3.12`, `ModularUI 2026.3.8`, `AB_FluidExtras 1.0.13`)
+  - **Platform Expansion Program (`PEP_Mod`):** `1.1.4`
+  - **Skyblock Plus (`SkyblockPlus`, optional):** `0.41.2`
 - `PEPScienceHardDrives` **does not hard-require `SkyblockPlus` in its `.uplugin`**, so it loads cleanly both on standalone **PEP + SF+ `2026.4+`** and automatically enables its Skyblock Plus patches & node compaction whenever **`SkyblockPlus`** is active.
 - Note that upstream `SkyblockPlus 0.41.2` currently pins exact dependency versions (such as `SatisfactoryPlus 2026.3.489`) in its own `SkyblockPlus.uplugin`. Until `SkyblockPlus` updates its `.uplugin` dependency ranges for `SF+ 2026.4+` (or is loaded alongside a matching SF+ release / loosened local dependency check), SMM will still enforce `SkyblockPlus 0.41.2`'s own dependency pins.
 
