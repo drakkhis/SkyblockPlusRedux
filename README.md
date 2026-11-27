@@ -1,23 +1,27 @@
-# Skyblock Plus Redux — `PEPScienceHardDrives` (`PEP` × `Satisfactory Plus 2026.4+` × `Skyblock Plus`)
+# Skyblock Plus Redux — `PEPScienceHardDrives` (`PEP` × `Satisfactory Plus 2026.3.489 / 2026.4.651+` × `Skyblock Plus`)
 
-A **100% original C++20 SML + KDataForge** companion integration and bugfix repository for playing **Platform Expansion Program (`PEP_Mod`)** + **Satisfactory Plus (`SF+ 2026.4.651`)** (and optionally **Skyblock Plus: SF+ × PEP**).
+A **100% original C++20 SML + KDataForge** companion integration and bugfix repository for playing **Platform Expansion Program (`PEP_Mod 1.1.4`)** + **Satisfactory Plus (`2026.3.489` or `2026.4.651+`)** (and optionally **Skyblock Plus: SF+ × PEP `0.41.2`**).
 
 > **Note for Garlic Sauce (Original *Skyblock Plus* Author):**  
 > This repository is structured as a transparent, cherry-pickable **author handoff & upstream merge catalog** alongside a standalone drop-in SML companion mod (`PEPScienceHardDrives`). Every progression bridge, recipe, DataForge patch, UE5 runtime crash fix, Blueprint Designer serialization hook, and node-compaction rule lives cleanly in small, self-contained YAML files and documented C++20 modules so you can inspect any change and merge whichever parts you want directly into `SkyblockPlus` (`PEPSFPlusIntegrated07` / `SFPPEPINT`) with zero guesswork.
 
 ---
 
-## Tested & Verified Versions (Pinned Stack)
+## Tested & Verified Versions (Dual `2026.3.489` + `2026.4.651+` Support)
 
-> **Important Version Pin Note:** This entire stack is tested on an intentionally **pinned pre-update Satisfactory build** because **newer Satisfactory updates currently break Satisfactory Plus (`2026.4.651`)**. Do not update the base game past SF+-compatible builds until Satisfactory Plus releases a compatibility update.
+> **Dual Compatibility (`SMM` + Newer Builds):** `PEPScienceHardDrives` sets dependency bounds `SatisfactoryPlus >=2026.3.489`, `KDataForge >=2026.4.582`, and `KLib >=2026.3.512` and gates the 3 `2026.4`-only FaxIT Delivery YAMLs (`31_`, `50_`, `51_`) with `conditions.modVersion: { SatisfactoryPlus: ">=2026.4.0" }`.
+> - **Via SMM with unmodified `SkyblockPlus 0.41.2` (`SF+ 2026.3.489`):** Applies all `18` shared DataForge YAMLs + all C++20 runtime hooks cleanly while skipping the `3` `>=2026.4.0` Delivery YAMLs.
+> - **With `SatisfactoryPlus 2026.4.651+` (`KDataForge >=2026.4.650`, `KLib >=2026.4.650`):** Applies all `21` DataForge YAMLs including the `35` Delivery Research contracts and `DT_Tutorial_09` Kerr Crystal bridge.
+> - *Note:* Newer Satisfactory updates can break older `SatisfactoryPlus` releases — check SF+ compatibility before updating the base game.
 
-| Component / Mod | Exact Tested Version | Notes & Manifest Pins |
+| Component / Mod | Tested Version(s) | Notes & Manifest Pins |
 | :--- | :--- | :--- |
-| **Satisfactory (Base Game)** | **`CL 513885`** | `GameVersion: >=513885` · Unreal Engine `5.6.1-CSS` (compiled against SML SDK headers `CL 517554`). Newer game updates currently break `SatisfactoryPlus`. |
-| **Satisfactory Mod Loader (`SML`)** | **`3.12.0`** | Required range `^3.12.0` (`GameVersion: >=491125`). |
-| **Satisfactory Plus (`SatisfactoryPlus`)** | **`2026.4.651`** | Bundled with `KLib 2026.4.651`, `KDataForge 2026.4.650`, `KPrivateCodeLib 2026.4.650`, `KAPI 2026.4.650`, `KBFL 2026.4.650`, `KUI 2026.4.650`, `KPatchwork` (`>=2026.3.64`), `FicsitFarming 2026.3.18`, `RefinedPower 2026.3.28`, `RefinedRDLib 2026.3.44`, `RefinedRDApi 2026.3.12`, `ModularUI 2026.3.8`, `AB_FluidExtras 1.0.13`. |
+| **Satisfactory (Base Game)** | **`CL 513885` – `CL 520140` (`1.2.6`)** | `GameVersion: >=513885` · Unreal Engine `5.6.1-CSS` (compiled against SML SDK headers `CL 517554`). |
+| **Satisfactory Mod Loader (`SML`)** | **`3.12.0` – `3.12.1`** | Required range `^3.12.0`. |
+| **Satisfactory Plus (Option A — SMM Default)** | **`2026.3.489`** | Matched with `KLib 2026.3.512`, `KDataForge 2026.4.582`, `KPrivateCodeLib 2026.3.514`, `KAPI 2026.3.506`, `KBFL 2026.4.661`, `KUI 2026.3.511`, `KPatchwork 2026.4.97`, `FicsitFarming 2026.3.18`, `RefinedPower 2026.3.28`, `RefinedRDLib 2026.3.44`, `RefinedRDApi 2026.3.12`, `ModularUI 2026.3.8`, `AB_FluidExtras 1.0.13` (`18` shared YAMLs active). |
+| **Satisfactory Plus (Option B — `2026.4+`)** | **`2026.4.651`** | Matched with `KLib 2026.4.651`, `KDataForge 2026.4.650`, `KPrivateCodeLib / KAPI / KBFL / KUI 2026.4.650` (all `21` YAMLs active, including `35` Delivery contracts & `DT_Tutorial_09`). |
 | **Platform Expansion Program (`PEP_Mod`)** | **`1.1.4`** | `GameVersion: >=502094`, `SML ^3.12.0`. |
-| **Skyblock Plus (`SkyblockPlus`, optional)** | **`0.41.2`** | `GameVersion: >=513885` · Upstream `0.41.2` `.uplugin` pins `SatisfactoryPlus 2026.3.489`, `KDataForge 2026.4.582`, `KAPI 2026.3.506`, and `KLib 2026.3.512` (tested via local dependency-range adjustment). |
+| **Skyblock Plus (`SkyblockPlus`, optional)** | **`0.41.2`** | `GameVersion: >=513885` · Unmodified `0.41.2` pins `SatisfactoryPlus 2026.3.489` / `KDataForge 2026.4.582` / `KLib 2026.3.512`, which works directly out of SMM with Option A. |
 | **Companion Patch (`PEPScienceHardDrives`)** | **`1.0.0`** | Multi-target build (`Windows`, `WindowsServer`, `LinuxServer`), `debug: false`. |
 
 ---
@@ -239,9 +243,9 @@ python3 scripts/build_and_verify.py
 *(Building compiled UE targets requires a local Satisfactory Mod Loader (`FactoryGame.uproject`) tree and Unreal Engine toolchain; running `./PEPScienceHardDrives/Tests/test_node_compaction.cpp` only requires `g++ -std=c++20`.)*
 
 ### Installing on Windows / Server
-1. Ensure **PEP (`1.1.4`)**, **Satisfactory Plus (`2026.4.651`+)**, and (optionally) a compatible **Skyblock Plus** build are installed in `FactoryGame/Mods/`.
+1. Ensure **PEP (`1.1.4`)**, **Satisfactory Plus (`>=2026.3.489`)**, **`KDataForge` (`>=2026.4.582`)**, **`KLib` (`>=2026.3.512`)**, and (optionally) **Skyblock Plus (`0.41.2`+)** are installed in `FactoryGame/Mods/`.
    - Note that `SkyblockPlus` is a GameFeature plugin (`"GameFeature": true`) installed under `FactoryGame/Mods/GameFeatures/SkyblockPlus/`.
-   - `PEPScienceHardDrives` does **not** hard-require `SkyblockPlus` in `.uplugin`, so all core PEP + SF+ patches load standalone while `hasMod: SkyblockPlus` patches activate automatically when `SkyblockPlus` is present.
+   - `PEPScienceHardDrives` does **not** hard-require `SkyblockPlus` in `.uplugin`, works out of the box with SMM's default `SkyblockPlus 0.41.2` (`SF+ 2026.3.489`, applying `18` shared YAMLs and skipping `3` `>=2026.4.0`-only Delivery YAMLs via `modVersion`), and unlocks all `21` YAMLs automatically when `SF+ 2026.4.651+` is present.
 2. Delete any prior `FactoryGame/Mods/PEPScienceHardDrives/` directory before updating so compiled binaries and `DataForge/` stay synchronized, then extract `PEPScienceHardDrives-1.0.0.smod` (or install `PEPScienceHardDrives-1.0.0-ficsit-multi-target.smod` via SMM across `Windows`, `WindowsServer`, `LinuxServer`).
 
 ### In-Game Verification Checklist

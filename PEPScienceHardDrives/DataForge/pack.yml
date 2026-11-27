@@ -3,9 +3,9 @@ name: PEP Science Hard Drives (SF+ x PEP Addon)
 version: 1.0.0
 description: >-
   Companion C++ SML + KDataForge mod integrating Platform Expansion Program (PEP) Science
-  directly into Satisfactory Plus (SF+ 2026.4+). Replaces every Hard Drive cost across all 7
-  SF+ MAM nodes (Alternate Recipes Phase gates + Sulfur Turbofuel) and all 35 Delivery
-  Research contracts with 20x tier-matched PEP Cooked Science per Hard Drive (Materials,
+  directly into Satisfactory Plus (dual-compatible with SF+ 2026.3.489 + unmodified SkyblockPlus
+  0.41.2 via SMM, and SF+ 2026.4.651+ via modVersion guards). Replaces every Hard Drive cost
+  across all 7 SF+ MAM nodes (and all 35 Delivery Research contracts on SF+ >=2026.4.0) with 20x tier-matched PEP Cooked Science per Hard Drive (Materials,
   Manufacturing, Electrical, and Chemical Science) pinned in KPCLDeliveryTaskSubsystem, removes
   PEP's 8 conflicting vanilla alternate-recipe MAM trees, the unused Hard Drive MAM tab &
   AWESOME Shop Hard Drive, and PEP's obsolete Science Kiosk & 4 Science Uploaders/Processors

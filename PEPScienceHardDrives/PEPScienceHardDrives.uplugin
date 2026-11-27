@@ -39,17 +39,17 @@
     {
       "Name": "SatisfactoryPlus",
       "Enabled": true,
-      "SemVersion": ">=2026.4.651"
+      "SemVersion": ">=2026.3.489"
     },
     {
       "Name": "KDataForge",
       "Enabled": true,
-      "SemVersion": ">=2026.4.650"
+      "SemVersion": ">=2026.4.582"
     },
     {
       "Name": "KLib",
       "Enabled": true,
-      "SemVersion": ">=2026.4.650"
+      "SemVersion": ">=2026.3.512"
     }
   ]
 }

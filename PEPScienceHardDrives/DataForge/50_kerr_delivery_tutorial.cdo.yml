@@ -10,6 +10,8 @@ conditions:
     - PEP_Mod
     - SatisfactoryPlus
     - KLib
+  modVersion:
+    SatisfactoryPlus: ">=2026.4.0"
 patches:
   - target: /SatisfactoryPlus/Content/Delivery/Tutorial_Checkmark/DT_Tutorial_09.DT_Tutorial_09
     properties:

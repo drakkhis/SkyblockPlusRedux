@@ -11,7 +11,7 @@ Use the fields and Markdown below when creating/uploading the mod page on `ficsi
 - **Short Description** *(110 chars — `ficsit.app` limit is 128 chars)*:
 
 ```text
-Direct PEP Science progression for SF+ alts/contracts, Vegan Inhaler & Skyblock Plus fixes for SF+ 2026.4+.
+Direct PEP Science progression for SF+ (2026.3.489 & 2026.4+), Vegan Inhaler, Toxic Air/Chlorine & Skyblock fixes.
 ```
 
 ---
@@ -19,7 +19,7 @@ Direct PEP Science progression for SF+ alts/contracts, Vegan Inhaler & Skyblock 
 ## Full Mod Page Description (Markdown)
 
 ```markdown
-A clean, combined **C++20 SML + KDataForge** companion patch for **Platform Expansion Program (`PEP_Mod`)** + **Satisfactory Plus (`SF+ 2026.4+`)**, with automatic optional compatibility patches and runtime fixes when **Skyblock Plus: SF+ x PEP** (`SkyblockPlus`) is also loaded.
+A clean, combined **C++20 SML + KDataForge** companion patch for **Platform Expansion Program (`PEP_Mod`)** + **Satisfactory Plus (`>=2026.3.489`, dual-compatible with `2026.3.489` via SMM and `2026.4.651+`)**, with automatic optional compatibility patches and runtime fixes when **Skyblock Plus: SF+ x PEP** (`SkyblockPlus`) is also loaded.
 
 Published as a temporary community companion patch **with permission from Garlic Sauce** (*Skyblock Plus* author) until he returns to modding. It contains **100% original C++20 code and KDataForge YAML** and zero binaries or assets copied from *Skyblock Plus*, *PEP*, or *Satisfactory Plus*.
 
@@ -80,16 +80,20 @@ Published as a temporary community companion patch **with permission from Garlic
 
 ---
 
-### Compatibility & Tested Stack (`SkyblockPlus` on `SF+ 2026.4`)
+### Compatibility & Tested Stack (`SF+ 2026.3.489` & `2026.4.651+`)
 
-- **Pinned Tested Versions** *(newer Satisfactory game updates currently break `SatisfactoryPlus`, so stay on an SF+-compatible Satisfactory build until SF+ updates)*:
-  - **Satisfactory:** `CL 513885` (`GameVersion: >=513885`, Unreal Engine `5.6.1-CSS`, compiled against SML headers `CL 517554`)
-  - **SML:** `3.12.0` (`^3.12.0`)
-  - **Satisfactory Plus (`SatisfactoryPlus`):** `2026.4.651` (`KLib 2026.4.651`, `KDataForge 2026.4.650`, `KPrivateCodeLib/KAPI/KBFL/KUI 2026.4.650`, `FicsitFarming 2026.3.18`, `RefinedPower 2026.3.28`, `RefinedRDLib 2026.3.44`, `RefinedRDApi 2026.3.12`, `ModularUI 2026.3.8`, `AB_FluidExtras 1.0.13`)
+- **Dual Compatibility (`modVersion`-guarded):**
+  - Dependency bounds (`SatisfactoryPlus >=2026.3.489`, `KDataForge >=2026.4.582`, `KLib >=2026.3.512`) load directly alongside SMM's unmodified `SkyblockPlus 0.41.2` (`SF+ 2026.3.489`), applying `18` shared YAMLs + all C++20 hooks while cleanly skipping the `3` `>=2026.4.0` FaxIT Delivery YAMLs (`31_`, `50_`, `51_`) via `conditions.modVersion`.
+  - When paired with `SatisfactoryPlus 2026.4.651+`, all `21` YAMLs apply automatically.
+- **Tested Versions** *(newer Satisfactory updates can break older `SatisfactoryPlus` releases — check compatibility before updating)*:
+  - **Satisfactory:** `CL 513885` – `CL 520140` (`1.2.6`, `GameVersion: >=513885`, UE `5.6.1-CSS`)
+  - **SML:** `3.12.0` – `3.12.1` (`^3.12.0`)
+  - **Satisfactory Plus (Option A — SMM Default):** `2026.3.489` (`KLib 2026.3.512`, `KDataForge 2026.4.582`, `KPrivateCodeLib 2026.3.514`, `KAPI 2026.3.506`, `KBFL 2026.4.661`, `KUI 2026.3.511`, `KPatchwork 2026.4.97`)
+  - **Satisfactory Plus (Option B — `2026.4+`):** `2026.4.651` (`KLib 2026.4.651`, `KDataForge/KPrivateCodeLib/KAPI/KBFL/KUI 2026.4.650`)
+  - **Shared Deps:** `FicsitFarming 2026.3.18`, `RefinedPower 2026.3.28`, `RefinedRDLib 2026.3.44`, `RefinedRDApi 2026.3.12`, `ModularUI 2026.3.8`, `AB_FluidExtras 1.0.13`
   - **Platform Expansion Program (`PEP_Mod`):** `1.1.4`
   - **Skyblock Plus (`SkyblockPlus`, optional):** `0.41.2`
-- `PEPScienceHardDrives` **does not hard-require `SkyblockPlus` in its `.uplugin`**, so it loads cleanly both on standalone **PEP + SF+ `2026.4+`** and automatically enables its Skyblock Plus patches & node compaction whenever **`SkyblockPlus`** is active.
-- Note that upstream `SkyblockPlus 0.41.2` currently pins exact dependency versions (such as `SatisfactoryPlus 2026.3.489`) in its own `SkyblockPlus.uplugin`. Until `SkyblockPlus` updates its `.uplugin` dependency ranges for `SF+ 2026.4+` (or is loaded alongside a matching SF+ release / loosened local dependency check), SMM will still enforce `SkyblockPlus 0.41.2`'s own dependency pins.
+- `PEPScienceHardDrives` **does not hard-require `SkyblockPlus` in its `.uplugin`**, so it loads cleanly both on standalone **PEP + SF+** and automatically enables its `SkyblockPlus` patches whenever **`SkyblockPlus`** is active.
 
 ---
 

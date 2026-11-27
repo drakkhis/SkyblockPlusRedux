@@ -9,6 +9,8 @@ conditions:
     - PEP_Mod
     - SatisfactoryPlus
     - KLib
+  modVersion:
+    SatisfactoryPlus: ">=2026.4.0"
 schematics:
   - class: /Script/SFPPEPINT.SFPKerrStarterMilestone
     register: false

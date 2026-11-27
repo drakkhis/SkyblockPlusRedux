@@ -333,6 +333,9 @@ def validate_uplugin() -> None:
             f"Plugin {required} must use >= or ^ range, got {sv!r}"
         )
     assert "SkyblockPlus" not in plugins, "Addon should not hard-require SkyblockPlus in .uplugin"
+    assert plugins["SatisfactoryPlus"]["SemVersion"] == ">=2026.3.489"
+    assert plugins["KDataForge"]["SemVersion"] == ">=2026.4.582"
+    assert plugins["KLib"]["SemVersion"] == ">=2026.3.512"
     print(f"[OK] Validated {uplugin_path.name} ({len(modules)} module, {len(plugins)} plugin dependencies)")
 
 
@@ -502,6 +505,7 @@ def validate_yaml_and_refs(
     # Validate direct PEP Cooked Science replacement across all 35 SF+ Delivery Research contracts + mFixedItemCosts
     deliv_doc = docs["31_replace_delivery_hard_drives.cdo.yml"][1]
     assert {"PEP_Mod", "SatisfactoryPlus", "KDataForge", "KLib"} <= set(deliv_doc["conditions"]["hasMod"])
+    assert deliv_doc["conditions"].get("modVersion") == {"SatisfactoryPlus": ">=2026.4.0"}
     deliv_patches = deliv_doc["patches"]
     fixed_patch = deliv_patches[0]
     assert fixed_patch["target"] == "/Script/KPrivateCodeLib.KPCLDeliveryTaskSubsystem"
@@ -622,6 +626,7 @@ def validate_yaml_and_refs(
     # Validate Kerr Crystal delivery tutorial & Normal/Pure milestone patches
     kerr_cdo = docs["50_kerr_delivery_tutorial.cdo.yml"][1]
     assert "SkyblockPlus" in kerr_cdo["conditions"]["hasMod"]
+    assert kerr_cdo["conditions"].get("modVersion") == {"SatisfactoryPlus": ">=2026.4.0"}
     assert len(kerr_cdo["patches"]) == 1
     dt9_patch = kerr_cdo["patches"][0]
     assert dt9_patch["target"] == "/SatisfactoryPlus/Content/Delivery/Tutorial_Checkmark/DT_Tutorial_09.DT_Tutorial_09"
@@ -634,6 +639,7 @@ def validate_yaml_and_refs(
 
     kerr_schem_doc = docs["51_kerr_delivery_impure.schematic.yml"][1]
     assert "SkyblockPlus" in kerr_schem_doc["conditions"]["hasMod"]
+    assert kerr_schem_doc["conditions"].get("modVersion") == {"SatisfactoryPlus": ">=2026.4.0"}
     kerr_schematics = kerr_schem_doc["schematics"]
     assert len(kerr_schematics) == 2
 

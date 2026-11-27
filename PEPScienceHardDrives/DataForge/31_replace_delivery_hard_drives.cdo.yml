@@ -9,6 +9,8 @@ conditions:
     - SatisfactoryPlus
     - KDataForge
     - KLib
+  modVersion:
+    SatisfactoryPlus: ">=2026.4.0"
 patches:
   - target: /Script/KPrivateCodeLib.KPCLDeliveryTaskSubsystem
     applyToSubclasses: true
